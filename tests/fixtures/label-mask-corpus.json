@@ -1,62 +1,22 @@
 {
-  "cases": [
-    [
-      "Pro plan $20/month",
-      "Pro plan <amount> month"
-    ],
-    [
-      "Plan usage 120/500",
-      "Plan usage # #"
-    ],
-    [
-      "Billing support 24/7",
-      "Billing support # #"
-    ],
-    [
-      "Follow @acme for plan news",
-      "Follow acme for plan news"
-    ],
-    [
-      "Plan jane\u200b@corp.example",
-      "Plan <email>"
-    ],
-    [
-      "Plan dated 2026-03-07",
-      "Plan dated <date>"
-    ],
-    [
-      "Plan site https://portal.example/path",
-      "Plan site <url>"
-    ],
-    [
-      "Plan ABCDEFGHIJKLMNOP",
-      "Plan <token>"
-    ],
-    [
-      "License key for Pro plan: ABCD-EFG1-HIJK-LMNO",
-      "plan: <token>",
-      "heading"
-    ],
-    [
-      "Plan KEY1234-abcdefghijk",
-      "Plan <token>"
-    ],
-    [
-      "Plan key: ABC12-DEFGH-IJKL",
-      "Plan key: <token>",
-      "heading"
-    ],
-    [
-      "Plan key-2024-01-15-abcdefgh",
-      "Plan <token>"
-    ],
-    [
-      "Plan id acct_1Nabc\u200bdefghijkl\u200bmnopqrst",
-      "Plan id <token>"
-    ],
-    [
-      "Plan ID AB12CD34",
-      "Plan ID <token>"
-    ]
-  ]
+	"cases": [
+		["Pro plan $20/month", "Pro plan <amount> month"],
+		["Plan usage 120/500", "Plan usage # #"],
+		["Billing support 24/7", "Billing support # #"],
+		["Follow @acme for plan news", "Follow acme for plan news"],
+		["Plan jane\u200b@corp.example", "Plan <email>"],
+		["Plan dated 2026-03-07", "Plan dated <date>"],
+		["Plan site https://portal.example/path", "Plan site <url>"],
+		["Plan ABCDEFGHIJKLMNOP", "Plan <token>"],
+		[
+			"License key for Pro plan: ABCD-EFG1-HIJK-LMNO",
+			"plan: <token>",
+			"heading"
+		],
+		["Plan KEY1234-abcdefghijk", "Plan <token>"],
+		["Plan key: ABC12-DEFGH-IJKL", "Plan key: <token>", "heading"],
+		["Plan key-2024-01-15-abcdefgh", "Plan <token>"],
+		["Plan id acct_1Nabc\u200bdefghijkl\u200bmnopqrst", "Plan id <token>"],
+		["Plan ID AB12CD34", "Plan ID <token>"]
+	]
 }

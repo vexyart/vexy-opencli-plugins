@@ -8,7 +8,7 @@ List invoices, download PDFs and check credits through your signed-in browser.
 One [OpenCLI](https://github.com/jackwener/opencli) plugin installs all
 `vexy-*` sites, including SaldeoSMART and guided statement exports.
 
-To be used for company management purposes. 
+To be used for company management purposes.
 
 ## Install
 
@@ -49,12 +49,12 @@ Treat empty results cautiously. Some [portal routes](lib/portal-sites.js) rely
 on visible links and cannot read invoices behind custom download buttons.
 The tests use synthetic pages and cannot establish current vendor support.
 
-| Commands | Inputs and behaviour |
-| --- | --- |
-| `invoices`, `credits` | Read billing data. Tenant sites may require `--host`. Meta requires an ad account. |
-| `invoice-pdf` | Supply one invoice reference and an absolute `--out` path in an existing directory. The downloader refuses overwrites and reports byte count and SHA-256. |
-| `vexy-generic` | Use `invoices`, `credits`, `subscriptions` or `keys-page` with a target URL and `--origins` containing comma-separated trusted HTTPS origins. The key check looks for a control without creating a key. |
-| `vexy-wise`, `vexy-paypal` | `statement-page --month YYYY-MM` opens the export page. Select the period manually. Start `statement-download` before triggering the export in the browser. The wait lasts 60 seconds. |
+| Commands                   | Inputs and behaviour                                                                                                                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invoices`, `credits`      | Read billing data. Tenant sites may require `--host`. Meta requires an ad account.                                                                                                                      |
+| `invoice-pdf`              | Supply one invoice reference and an absolute `--out` path in an existing directory. The downloader refuses overwrites and reports byte count and SHA-256.                                               |
+| `vexy-generic`             | Use `invoices`, `credits`, `subscriptions` or `keys-page` with a target URL and `--origins` containing comma-separated trusted HTTPS origins. The key check looks for a control without creating a key. |
+| `vexy-wise`, `vexy-paypal` | `statement-page --month YYYY-MM` opens the export page. Select the period manually. Start `statement-download` before triggering the export in the browser. The wait lasts 60 seconds.                  |
 
 Check the site's `invoice-pdf --help` for supported references. Use
 `--number` where available. For signed links, set `VEXY_INVOICE_URL` in the
@@ -87,8 +87,7 @@ root `vexy-<site>.js` file so OpenCLI discovers them. Keep helpers in
 synthetic tests for signed-out and malformed pages.
 
 Keep personal information out of public commits, including author and
-committer details, commit messages, paths and fixtures. Check `git var
-GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally before committing.
+committer details, commit messages, paths and fixtures. Check `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally before committing.
 Use synthetic examples and keep browser output and local configuration private.
 
 Licensed under [Apache-2.0](LICENSE).
