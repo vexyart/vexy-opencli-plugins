@@ -8,6 +8,8 @@ List invoices, download PDFs and check credits through your signed-in browser.
 One [OpenCLI](https://github.com/jackwener/opencli) plugin installs all
 `vexy-*` sites, including SaldeoSMART and guided statement exports.
 
+To be used for company management purposes. 
+
 ## Install
 
 Use Node.js 20.18.1 or later and OpenCLI 2.1.x. Install the
