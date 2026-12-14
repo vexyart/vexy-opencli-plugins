@@ -28,14 +28,17 @@ in place. Use `opencli plugin uninstall vexy` to remove the plugin.
 
 ## Read billing data
 
-Sign in on the vendor site. Run `opencli profile list` and replace
-`billing` below with the intended profile. Check the account before downloading.
+Sign in on the vendor site. Run `opencli profile list` and set
+`BILLING_PROFILE` to a connected profile alias in your shell. The plugin
+does not create a profile named `billing`. If OpenCLI waits for Chrome,
+check `type -a opencli`, the CLI version and Browser Bridge in that profile.
+Check the account before downloading.
 
 ```sh
-opencli --profile billing vexy-openai invoices -f json
-opencli --profile billing vexy-elevenlabs credits
-opencli --profile billing vexy-aws invoices --months 3
-opencli --profile billing vexy-freshworks invoices --host example.freshworks.com
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-openai invoices -f json
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-elevenlabs credits
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-aws invoices --months 3
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-freshworks invoices --host example.freshworks.com
 ```
 
 Use `opencli list vexy- --limit 100` to browse commands. Pass the returned
@@ -80,5 +83,10 @@ registry and browser. For new sites, register commands with `cli(...)` in a
 root `vexy-<site>.js` file so OpenCLI discovers them. Keep helpers in
 [`lib/`](lib/), restrict navigation and downloads to trusted hosts and add
 synthetic tests for signed-out and malformed pages.
+
+Keep personal information out of public commits, including author and
+committer details, commit messages, paths and fixtures. Check `git var
+GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally before committing.
+Use synthetic examples and keep browser output and local configuration private.
 
 Licensed under [Apache-2.0](LICENSE).
