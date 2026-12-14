@@ -1,0 +1,35 @@
+{
+  "this_file": "package.json",
+  "name": "opencli-plugin-vexy",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser adapters for billing, invoice PDFs, statement exports and Saldeo",
+  "peerDependencies": {
+    "@jackwener/opencli": ">=2.1.0 <3"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vexyart/vexy-opencli-plugins.git"
+  },
+  "keywords": [
+    "opencli",
+    "opencli-plugin",
+    "billing",
+    "invoices"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "files": [
+    "vexy-*.js",
+    "opencli-plugin.json",
+    "bank/",
+    "generic/",
+    "lib/",
+    "saldeo/"
+  ]
+}

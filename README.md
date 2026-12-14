@@ -1,1 +1,84 @@
-# vexy-opencli-plugins
+---
+this_file: README.md
+---
+
+# Vexy OpenCLI plugins
+
+List invoices, download PDFs and check credits through your signed-in browser.
+One [OpenCLI](https://github.com/jackwener/opencli) plugin installs all
+`vexy-*` sites, including SaldeoSMART and guided statement exports.
+
+## Install
+
+Use Node.js 20.18.1 or later and OpenCLI 2.1.x. Install the
+[Browser Bridge](https://github.com/jackwener/opencli#readme) extension in
+the Chrome profile you will use for billing.
+
+```sh
+npm install -g @jackwener/opencli@2.1
+opencli plugin install github:vexyart/vexy-opencli-plugins
+opencli plugin list
+opencli list --site vexy-openai
+opencli vexy-openai invoices --help
+```
+
+For a local checkout, run `opencli plugin install "$(pwd -P)"` from its root
+instead of the GitHub install command. OpenCLI links that directory, so keep it
+in place. Use `opencli plugin uninstall vexy` to remove the plugin.
+
+## Read billing data
+
+Sign in on the vendor site. Run `opencli profile list` and replace
+`billing` below with the intended profile. Check the account before downloading.
+
+```sh
+opencli --profile billing vexy-openai invoices -f json
+opencli --profile billing vexy-elevenlabs credits
+opencli --profile billing vexy-aws invoices --months 3
+opencli --profile billing vexy-freshworks invoices --host example.freshworks.com
+```
+
+Use `opencli list vexy- --limit 100` to browse commands. Pass the returned
+`nextOffset` as `--offset` for the next page. Capabilities differ by site.
+Treat empty results cautiously. Some [portal routes](lib/portal-sites.js) rely
+on visible links and cannot read invoices behind custom download buttons.
+The tests use synthetic pages and cannot establish current vendor support.
+
+| Commands | Inputs and behaviour |
+| --- | --- |
+| `invoices`, `credits` | Read billing data. Tenant sites may require `--host`. Meta requires an ad account. |
+| `invoice-pdf` | Supply one invoice reference and an absolute `--out` path in an existing directory. The downloader refuses overwrites and reports byte count and SHA-256. |
+| `vexy-generic` | Use `invoices`, `credits`, `subscriptions` or `keys-page` with a target URL and `--origins` containing comma-separated trusted HTTPS origins. The key check looks for a control without creating a key. |
+| `vexy-wise`, `vexy-paypal` | `statement-page --month YYYY-MM` opens the export page. Select the period manually. Start `statement-download` before triggering the export in the browser. The wait lasts 60 seconds. |
+
+Check the site's `invoice-pdf --help` for supported references. Use
+`--number` where available. For signed links, set `VEXY_INVOICE_URL` in the
+command's environment through a secret manager and omit URL and number
+arguments. Stripe accepts a positional hosted invoice URL. Keep signed URLs,
+JSON results and PDFs private.
+
+## SaldeoSMART
+
+Use the foreground window. Read commands include `contractors`, `documents`,
+`sales-invoices`, `statements`, `cash-documents`, `tasks` and `financial-results`.
+Check the period shown for statements and cash documents. Sales and financial
+queries can change the shared period filter while paging. Check the filter
+after an interrupted run. The `automation-config` command returns sensitive
+settings including the mailbox and PIN. Keep its output out of logs.
+
+`document-fill`, `contractor-add` and `contractor-update` preview by default.
+**Passing `--apply=true` submits a change.** Review the preview first. If the
+outcome is `unknown`, inspect the site before retrying. Pass private fields
+through the process environment variable `VEXY_SALDEO_PRIVATE` as a JSON
+object with string field `nip` and, for additions only, optional
+`bank_account`. Never commit credentials or personal data.
+
+## Development
+
+Run `bun test` from the checkout with Bun 1.4 or newer. Tests mock the OpenCLI
+registry and browser. For new sites, register commands with `cli(...)` in a
+root `vexy-<site>.js` file so OpenCLI discovers them. Keep helpers in
+[`lib/`](lib/), restrict navigation and downloads to trusted hosts and add
+synthetic tests for signed-out and malformed pages.
+
+Licensed under [Apache-2.0](LICENSE).
