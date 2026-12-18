@@ -62,6 +62,26 @@ command's environment through a secret manager and omit URL and number
 arguments. Stripe accepts a positional hosted invoice URL. Keep signed URLs,
 JSON results and PDFs private.
 
+## Mellow
+
+`vexy-mellow` reads a client company account at Mellow (`my.mellow.io`).
+`invoices` lists the documents on one tab of the documents page (default
+`--tab reports`) with a `type` of `invoice`, `report`, `certificate` or
+`document`. `tasks` lists the tasks page. `invoice-pdf` saves one listed
+document by `--number` or listed URL through the signed-in session.
+
+```sh
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-mellow invoices -f json
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-mellow invoice-pdf --number DEMO-1 --out "$PWD/DEMO-1.pdf"
+```
+
+The reader first re-reads, with GET, the JSON requests the page itself made
+on `my.mellow.io`, then falls back to tables and ARIA grids. `--source api`
+or `--source dom` picks one path. It never clicks and skips any request whose
+path names a payment, cancellation, deletion, approval or sign-out. The
+adapter was written without a signed-in session: check the first results
+against the site.
+
 ## SaldeoSMART
 
 Use the foreground window. Read commands include `contractors`, `documents`,
