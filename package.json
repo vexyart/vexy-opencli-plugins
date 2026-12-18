@@ -1,7 +1,7 @@
 {
 	"this_file": "package.json",
 	"name": "opencli-plugin-vexy",
-	"version": "0.1.0",
+	"version": "1.0.2",
 	"type": "module",
 	"description": "Browser adapters for billing, invoice PDFs, statement exports and Saldeo",
 	"peerDependencies": {

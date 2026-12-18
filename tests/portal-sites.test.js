@@ -33,7 +33,7 @@ test("every portal site has a valid, read-only configuration and a root file", (
 			expect(entry.allowedHosts).not.toContain(host);
 		const file = join(root, `${site}.js`);
 		expect(existsSync(file)).toBe(true);
-		expect(readFileSync(file, "utf8")).toContain(`portalConfig('${site}')`);
+		expect(readFileSync(file, "utf8")).toMatch(new RegExp(`portalConfig\\(["']${site}["']\\)`));
 		for (const name of ["invoices", "invoice-pdf", "credits"]) {
 			const command = definitions.get(`${site}/${name}`);
 			expect(command?.access).toBe("read");
