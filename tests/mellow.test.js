@@ -173,6 +173,17 @@ test("unrelated JSON arrays and tables are ignored", () => {
 	expect(
 		parseMellowJson([{ body: { currencies: [{ code: "USD" }], n: [1, 2] } }]),
 	).toEqual([]);
+	// Menus have links but no dates; transactions have dates but no links.
+	expect(
+		parseMellowJson([
+			{
+				body: {
+					menu: [{ title: "Documents", url: "/documents/" }],
+					transactions: [{ title: "Payout", date: "2099-01-01", amount: 5 }],
+				},
+			},
+		]),
+	).toEqual([]);
 	expect(
 		parseMellowTables([
 			{ headers: ["Name", "Email"], rows: [{ cells: ["a", "b"], links: [] }] },
