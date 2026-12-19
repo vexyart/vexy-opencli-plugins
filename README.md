@@ -97,7 +97,11 @@ against the site.
 
 Use the foreground window. Read commands include `contractors`, `documents`,
 `sales-invoices`, `statements`, `cash-documents`, `tasks` and `financial-results`.
-Check the period shown for statements and cash documents. Sales and financial
+`transactions --month YYYY-MM [--account 1234]` reads the bank transactions
+Saldeo lists for one month, and `statement-index --month YYYY-MM` lists that
+month's statements with their account suffix and transaction count. Both step
+the period filter and restore it, and `transactions` refuses while other
+filters are set. Check the period shown for statements and cash documents. Sales and financial
 queries can change the shared period filter while paging. Check the filter
 after an interrupted run. The `automation-config` command returns sensitive
 settings including the mailbox and PIN. Keep its output out of logs.

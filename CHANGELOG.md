@@ -6,6 +6,10 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+## 1.0.4
+
+- Add read-only `vexy-saldeo transactions` (one month's bank transactions, optionally one account, with a summary row of list totals) and `vexy-saldeo statement-index` (one month's statements with account suffix and transaction count). Both step Saldeo's period filter and restore it. They use a new month-stepping list reader (`saldeo/read-ds-month.js`); the existing list commands are unchanged. Tests use synthetic rows.
+
 ## 1.0.3
 
 - Add `vexy-klingai invoice-pdf --number <purchase code> --out <file>`: saves

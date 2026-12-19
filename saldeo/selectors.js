@@ -16,6 +16,7 @@ export const SALDEO = {
 	automationUrl: `${origin}/firma/konto/ustawienia-konta.hta?tab=automatyzacja`,
 	salesInvoicesUrl: `${origin}/firma/faktury/lista-faktur.hta`,
 	statementsUrl: `${origin}/firma/lista-wyciagow.htm`,
+	transactionsUrl: `${origin}/firma/transakcje/lista-transakcji-bankowych.hta`,
 	cashDocumentsUrl: `${origin}/firma/lista-dokumentow-kasowych.htm`,
 	tasksUrl: `${origin}/firma/zadania/lista-zadan.hta`,
 	financialResultsUrl: `${origin}/firma/podsumowanie/lista-wynikow-finansowych.hta`,
@@ -290,4 +291,41 @@ export const DS = {
 	periodLabel: '[qa-id="ds-period-filter-dropdown-btn"]',
 	periodPrevious: '[qa-id="ds-period-filter-prev-button"]',
 	periodNext: '[qa-id="ds-period-filter-today-button"]',
+};
+
+export const TX_DS = {
+	rows: "div.mat-row",
+	range: ".mat-mdc-paginator-range-label",
+	pageButtons: ".mat-mdc-paginator button",
+	next: null,
+	previous: null,
+	nextButton: ".mat-mdc-paginator-navigation-next",
+	previousButton: ".mat-mdc-paginator-navigation-previous",
+	periodLabel: '[qa-id="open-period-drop-down"]',
+	periodPrevious: '[qa-id="minus-period"]',
+	periodNext: '[qa-id="add-period"]',
+	// The period buttons move only the label; "Pokaż" reloads the list.
+	periodApply: '[qa-id="choose-submit-main"]',
+};
+
+export const TRANSACTIONS = {
+	emptyText: "Brak wyników",
+	icons:
+		"mat-icon, .mat-icon, .material-icons, .material-icons-outlined, .material-symbols-outlined",
+	filterButton: '[qa-id="filter-button"]',
+	accountInput: '[qa-id="bankAccount-input"]',
+	// The applied value as the panel shows it (a chip or a text), when present.
+	accountText: '[qa-id="bankAccount-text"]',
+	// Other filters (credit/debit, dates, contractor, type, settlement, amount, statement
+	// name): the panel holding the account field, its controls, and active-filter markers.
+	// Live (2026-12-18): .advanced-filter-content; a bare `form` would match the account field's own
+	// one-field form first.
+	panel:
+		'.advanced-filter-content, form.saldeo-reactive-form, [role="dialog"], mat-sidenav, mat-drawer, aside, .ds-filter, .ds-filters, [qa-id*="filter-panel"], [qa-id*="filters"]',
+	controls:
+		'input, select, textarea, mat-select, [role="combobox"], [role="listbox"]',
+	selectValue:
+		".mat-mdc-select-value-text, .mat-select-value-text, .ds-select__value",
+	badge: '.mat-badge-content, .ds-badge, [class*="badge"]',
+	chips: '.ds-chip, mat-chip, .mat-mdc-chip, [qa-id*="filter-chip"]',
 };

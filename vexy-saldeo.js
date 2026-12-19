@@ -5,6 +5,10 @@ import { readAutomationConfig } from "./saldeo/read-automation.js";
 import { readContractors } from "./saldeo/read-contractors.js";
 import { readDocuments } from "./saldeo/read-documents.js";
 import { saldeoListCommands } from "./saldeo/read-lists.js";
+import {
+	saldeoStatementIndexCommand,
+	saldeoTransactionCommand,
+} from "./saldeo/read-transactions.js";
 import { SALDEO } from "./saldeo/selectors.js";
 import { saldeoWriteCommands } from "./saldeo/write.js";
 
@@ -83,6 +87,8 @@ const saldeoReadCommands = [
 		},
 	},
 	...saldeoListCommands,
+	saldeoTransactionCommand,
+	saldeoStatementIndexCommand,
 	{
 		name: "automation-config",
 		description:
