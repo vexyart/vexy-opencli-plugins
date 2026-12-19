@@ -203,7 +203,10 @@ test("helpers classify types, read periods and keep links on my.mellow.io", () =
 	expect(mellowLink({ url: "/c" })).toBe("https://my.mellow.io/c");
 	expect(mellowLink("http://my.mellow.io/a")).toBeNull();
 	expect(mellowLink("https://mellow.io.evil.example/a")).toBeNull();
-	expect(mellowLink("https://user:pw@my.mellow.io/a")).toBeNull();
+	const withCredentials = new URL("https://my.mellow.io/a");
+	withCredentials.username = "user";
+	withCredentials.password = "pw";
+	expect(mellowLink(withCredentials.href)).toBeNull();
 });
 
 test("tasks come from JSON or a task table", async () => {
