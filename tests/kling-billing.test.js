@@ -3,11 +3,11 @@
 import { expect, test } from "bun:test";
 import { definitions } from "./opencli-fixture.js";
 
-const { klingDate, projectKling, readKlingOrders } = await import(
-	"../lib/kling-billing.js"
-);
+const { klingDate, klingInvoicePdfUrl, projectKling, readKlingOrders } =
+	await import("../lib/kling-billing.js");
 await import("../vexy-klingai.js");
 const list = definitions.get("vexy-klingai/invoices");
+const pdf = definitions.get("vexy-klingai/invoice-pdf");
 const order = (code, purchased, extra = {}) => ({
 	name: "Pro - Monthly Subscription",
 	price: "25.99",
@@ -437,3 +437,29 @@ test("ambiguous or plan-like Manage buttons are never clicked, and a list that d
 }, 30000);
 
 test("the command is a read", () => expect(list.access).toBe("read"));
+
+test("an issued invoice's PDF address is built from the purchase code; other input is refused", () => {
+	expect(klingInvoicePdfUrl("1000001")).toBe(
+		"https://d15-kling.klingai.com/bs2/upload-ylab-stunt-sgp/invoice/pdf/customer/1000001.pdf",
+	);
+	expect(() => klingInvoicePdfUrl("../x")).toThrow("purchase code");
+	expect(() => klingInvoicePdfUrl("")).toThrow("purchase code");
+});
+
+test("invoice-pdf refuses an order whose invoice is not issued, and never downloads", async () => {
+	const page = fakePage({
+		orders: [order("1000002", "Nov 3, 2099, 10:00:00")],
+	});
+	await expect(
+		pdf.func(page, { number: "1000002", out: "/tmp/never.pdf" }),
+	).rejects.toThrow("no issued invoice");
+});
+
+test("invoice-pdf refuses a purchase code the account does not list", async () => {
+	const page = fakePage({
+		orders: [order("1000002", "Nov 3, 2099, 10:00:00")],
+	});
+	await expect(
+		pdf.func(page, { number: "1000009", out: "/tmp/never.pdf" }),
+	).rejects.toThrow("not in the Kling order list");
+});

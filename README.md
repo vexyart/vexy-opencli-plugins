@@ -62,6 +62,17 @@ command's environment through a secret manager and omit URL and number
 arguments. Stripe accepts a positional hosted invoice URL. Keep signed URLs,
 JSON results and PDFs private.
 
+## Kling
+
+`vexy-klingai` reads the Kling AI billing pages. `invoice-pdf` saves the
+invoice Kling has already issued for one order, named by its purchase code
+from the order list. It does not issue invoices; an order without one is
+refused with a message to issue it in Kling first.
+
+```sh
+opencli --profile "${BILLING_PROFILE:?Set a connected profile alias}" vexy-klingai invoice-pdf --number 1000001 --out "$PWD/kling-1000001.pdf"
+```
+
 ## Mellow
 
 `vexy-mellow` reads a client company account at Mellow (`my.mellow.io`).
