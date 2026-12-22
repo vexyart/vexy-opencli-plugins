@@ -62,6 +62,36 @@ command's environment through a secret manager and omit URL and number
 arguments. Stripe accepts a positional hosted invoice URL. Keep signed URLs,
 JSON results and PDFs private.
 
+## Google Flow images
+
+`vexy-flow` makes images in [Google Flow](https://flow.google.com) and saves
+them at original, 2K, 4K or 8K size. It uses Flow's own controls. Sign in to
+Flow in the Chrome profile first.
+
+```sh
+export OPENCLI_PROFILE=<profile>
+opencli vexy-flow projects
+opencli vexy-flow images --project <project-id>
+opencli vexy-flow download <image-id>,<image-id> --size 8k --out ~/Pictures
+opencli vexy-flow upload in.jpg --project <project-id>
+opencli vexy-flow image "Redraw in indigo" --image in.jpg --ratio 16:9 --out out.jpg
+```
+
+- `image` uses the newest full Nano Banana at its largest size and highest
+  thinking level, and saves 4K. `models` lists the other choices. `--image`
+  takes files, which are uploaded to the project, or Flow image IDs.
+- `image` opens a visible Chrome window, because Flow's Send button ignores
+  scripted clicks. Leave that window uncovered until the prompt is sent. The
+  other commands run in the background.
+- It sends a prompt once. If Flow would charge credits, it stops unless you
+  add `--yes`. `--dry-run` reports the settings and cost without sending.
+- If an image is made but cannot be saved, the row gives the `download`
+  command to use. Do not generate it again.
+- Flow upscales only images it generated: up to 8K from a 2K original, up to
+  4K from a 1K one. Uploads download at original size.
+- Without `--project`, commands use the most recently used project. Video is
+  not supported.
+
 ## Kling
 
 `vexy-klingai` reads the Kling AI billing pages. `invoice-pdf` saves the
