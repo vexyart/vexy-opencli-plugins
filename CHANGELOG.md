@@ -6,6 +6,9 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Install by linking the checkout into `~/.opencli/clis`. OpenCLI 2.2 removed
+  the `opencli plugin` command.
+
 - Add `vexy-flow` for Google Flow images: `projects`, `images`, `models`,
   `credits`, `upload`, `download` (original, 2K, 4K, 8K) and `image` (prompt with optional
   reference images). It replaces the approach of `opencli-plugin-flow`, whose

@@ -5,28 +5,33 @@ this_file: README.md
 # Vexy OpenCLI plugins
 
 List invoices, download PDFs and check credits through your signed-in browser.
-One [OpenCLI](https://github.com/jackwener/opencli) plugin installs all
+One set of [OpenCLI](https://github.com/jackwener/opencli) adapters covers all
 `vexy-*` sites, including SaldeoSMART and guided statement exports.
 
 To be used for company management purposes.
 
 ## Install
 
-Use Node.js 20.18.1 or later and OpenCLI 2.1.x. Install the
+Use Node.js 20.18.1 or later and OpenCLI 2.2 or later. Install the
 [Browser Bridge](https://github.com/jackwener/opencli#readme) extension in
 the Chrome profile you will use for billing.
 
 ```sh
-npm install -g @jackwener/opencli@2.1
-opencli plugin install github:vexyart/vexy-opencli-plugins
-opencli plugin list
+bun i -g @jackwener/opencli
+git clone https://github.com/vexyart/vexy-opencli-plugins
+mkdir -p ~/.opencli/clis
+ln -s "$PWD/vexy-opencli-plugins" ~/.opencli/clis/vexy
 opencli list --site vexy-openai
 opencli vexy-openai invoices --help
 ```
 
-For a local checkout, run `opencli plugin install "$(pwd -P)"` from its root
-instead of the GitHub install command. OpenCLI links that directory, so keep it
-in place. Use `opencli plugin uninstall vexy` to remove the plugin.
+Without Bun, run `uvx --from bun-wheel bun i -g @jackwener/opencli`, or
+`npm install -g @jackwener/opencli`.
+
+OpenCLI loads the adapters through that link, so keep the checkout in place.
+Run `git pull` in it to update, or `rm ~/.opencli/clis/vexy` to remove the
+adapters. OpenCLI 2.2 dropped the `opencli plugin` command. If you installed
+this plugin with it, add the link above; the old installation is ignored.
 
 ## Read billing data
 
