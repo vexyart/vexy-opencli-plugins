@@ -14,6 +14,12 @@ this_file: CHANGELOG.md
   reference images). It replaces the approach of `opencli-plugin-flow`, whose
   `labs.google` API Flow no longer uses.
 
+- Add read-only `vexy-midjourney job-metadata` to supplement OpenCLI original
+  downloads with prompt, creator, batch size and UTC creation time.
+
+- Add read-only `vexy-midjourney liked-styles` and `style-images` to list
+  liked styles and retrieve their four WebP previews through Explore.
+
 ## 1.0.4
 
 - Add read-only `vexy-saldeo transactions` (one month's bank transactions, optionally one account, with a summary row of list totals) and `vexy-saldeo statement-index` (one month's statements with account suffix and transaction count). Both step Saldeo's period filter and restore it. They use a new month-stepping list reader (`saldeo/read-ds-month.js`); the existing list commands are unchanged. Tests use synthetic rows.

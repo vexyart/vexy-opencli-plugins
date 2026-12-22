@@ -1,4 +1,6 @@
 // this_file: vexy-midjourney.js
+import "./lib/midjourney-styles.js";
+import "./lib/midjourney-metadata.js";
 // Midjourney invoices through its Stripe customer portal (lib/midjourney-billing.js). Read-only.
 import { cli, Strategy } from "@jackwener/opencli/registry";
 import {

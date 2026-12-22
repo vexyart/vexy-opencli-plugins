@@ -148,6 +148,37 @@ through the process environment variable `VEXY_SALDEO_PRIVATE` as a JSON
 object with string field `nip` and, for additions only, optional
 `bank_account`. Never commit credentials or personal data.
 
+## Midjourney image metadata
+
+The built-in `opencli midjourney download` command retrieves originals.
+Use the supplemental command to read the prompt and artist fields for one job.
+
+```sh
+opencli --profile <profile> vexy-midjourney job-metadata --job <uuid> -f json
+```
+
+The row contains `job_id`, `prompt`, `full_command`, `username`, UTC
+`enqueue_time` and `batch_size`. The prompt strips an explicit `/imagine` or `imagine prompt:` prefix.
+The original command is preserved. Missing creator names are empty.
+Prompts and names can be private. Check embedded metadata before sharing images.
+
+## Midjourney liked styles
+
+Use a signed-in profile with the English Explore interface.
+
+```sh
+opencli --profile <profile> vexy-midjourney liked-styles --limit 5 -f json
+opencli --profile <profile> vexy-midjourney style-images --sref 123,456 -f json
+```
+
+Omit the limit to list all liked styles. The first command reads the loaded
+Explore feed, including cards outside the viewport. It relies on Midjourney's
+React page structure and the English end marker. The second takes one to five
+numeric codes and returns base64 WebP previews in `image_data`, aligned with
+`images` URLs. The four previews are the grid, portrait, landscape and still life.
+A missing preview (HTTP 404 or 410) yields an empty `image_data` list for that style.
+Keep this personal output outside the checkout.
+
 ## Development
 
 Run `bun test` from the checkout with Bun 1.4 or newer. Tests mock the OpenCLI
