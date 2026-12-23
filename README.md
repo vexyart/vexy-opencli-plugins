@@ -20,7 +20,7 @@ the Chrome profile you will use for billing.
 bun i -g @jackwener/opencli
 git clone https://github.com/vexyart/vexy-opencli-plugins
 mkdir -p ~/.opencli/clis
-ln -s "$PWD/vexy-opencli-plugins" ~/.opencli/clis/vexy
+ln -sfn "$PWD/vexy-opencli-plugins" ~/.opencli/clis/vexy
 opencli list --site vexy-openai
 opencli vexy-openai invoices --help
 ```
